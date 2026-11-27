@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdeef2">
+<title>Um potinho de carinho para você</title>
+<style>
+/* ===== Cores e fontes (mude aqui para ajustar o visual) ===== */
+:root{
+  --rosa:#f4bccb; --rosa-claro:#fdeef2; --branco:#fffafb;
+  --vermelho:#d9566d; --tinta:#6a3844; --tinta-suave:#9a6672;
+  --serif:Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{
+  min-height:100vh;min-height:100dvh;
+  background:radial-gradient(circle at 50% 0,#fff 0,var(--rosa-claro) 45%,#f9d9e1 100%);
+  color:var(--tinta);font-family:var(--serif);
+  display:flex;justify-content:center;
+  padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));
+}
+main{position:relative;z-index:1;width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(1.7rem,8vw,2.1rem);font-style:italic;font-weight:400;line-height:1.15;color:var(--vermelho)}
+.msg{margin-top:12px;font-size:1.02rem;line-height:1.6;color:var(--tinta);max-width:320px}
+.inst{margin-top:6px;font-size:1rem;font-style:italic;color:var(--tinta-suave)}
+.prog{margin-top:8px;font-size:.88rem;color:var(--tinta-suave);letter-spacing:.02em}
+
+/* ===== Fundo com corações e estrelinhas ===== */
+.deco{position:fixed;z-index:0;pointer-events:none;color:var(--rosa);animation:twinkle 5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.75}}
+
+/* ===== Potinho ===== */
+.jar{position:relative;width:min(80vw,310px);aspect-ratio:300/340;margin-top:18px}
+.jar svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paper{
+  position:absolute;width:26%;height:14.5%;left:var(--x);top:var(--y);z-index:1;
+  border:0;padding:0;border-radius:3px;background:var(--c);
+  transform:rotate(var(--r));cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 2px 4px rgba(150,70,90,.2);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;
+  display:flex;align-items:center;justify-content:center;
+}
+.paper::before{content:"";position:absolute;inset:0;border-radius:3px;
+  background:linear-gradient(to bottom,transparent 48%,rgba(170,90,110,.18) 50%,rgba(255,255,255,.55) 52%,transparent 56%)}
+.paper::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(217,86,109,.38);border-radius:2px}
+.paper i{position:relative;z-index:1;font-style:normal;color:var(--vermelho);font-size:1rem;line-height:1}
+.paper:focus-visible{outline:2px solid var(--vermelho);outline-offset:3px}
+@media (hover:hover){.paper:not(.done):hover{transform:translateY(-6px) rotate(var(--r))}}
+.paper.lift{transform:translateY(-75%) rotate(0deg) scale(1.3);z-index:5}
+.paper.done{opacity:.5;filter:saturate(.45);cursor:default;pointer-events:none}
+.paper.special{background:#ffe6ec;animation:glow 2.8s ease-in-out infinite}
+.paper.special i{font-size:1.25rem}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1.5px rgba(217,86,109,.4),0 0 6px rgba(217,86,109,.25)}
+  50%{box-shadow:0 0 0 2px rgba(217,86,109,.6),0 0 16px rgba(217,86,109,.55)}}
+
+/* ===== Telas sobrepostas (bilhete e final) ===== */
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  background:rgba(253,238,242,.9)}
+.overlay.show{display:flex;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.card{
+  width:min(100%,360px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;
+  background:var(--branco);border:1px solid #f1c3cf;border-radius:6px;
+  padding:30px 24px 26px;text-align:center;
+  box-shadow:0 10px 30px rgba(150,70,90,.2);
+  transform-origin:50% 100%;animation:unfold .8s cubic-bezier(.2,.8,.2,1) backwards;
+}
+@keyframes unfold{
+  from{opacity:0;transform:translateY(40px) scale(.55) rotate(-3deg);clip-path:inset(42% 0 42% 0 round 6px)}
+  to{opacity:1;transform:none;clip-path:inset(0 round 6px)}}
+.orn{color:var(--vermelho);font-size:1.3rem;line-height:1}
+.card h2{margin-top:10px;font-size:1.2rem;font-weight:400;letter-spacing:.14em;color:var(--vermelho)}
+.card p{margin-top:18px;font-size:1.12rem;line-height:1.75;color:var(--tinta)}
+.card .btn{margin-top:24px}
+.btn{
+  min-height:48px;padding:12px 28px;border:0;border-radius:999px;
+  background:var(--vermelho);color:#fff;font:inherit;font-size:1rem;cursor:pointer;
+  box-shadow:0 3px 10px rgba(217,86,109,.35);-webkit-tap-highlight-color:transparent;
+}
+.btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.final .card p{font-size:1.4rem;font-style:italic;line-height:1.5}
+.final .orn{font-size:2.2rem}
+
+/* ===== Corações que sobem ===== */
+.fh{position:fixed;bottom:-40px;z-index:40;pointer-events:none;animation:rise var(--d) ease-out forwards}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(.7);opacity:0}
+  15%{opacity:.9}
+  100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.1);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <h1>Um potinho de carinho</h1>
+  <p class="msg">Guardei alguns pedacinhos do meu amor por você aqui. Toque nos bilhetinhos e descubra cada um deles.</p>
+
+  <div class="jar" id="jar">
+    <svg viewBox="0 0 300 340" aria-hidden="true">
+      <rect x="78" y="8" width="144" height="32" rx="10" fill="#f2b3c3"/>
+      <rect x="78" y="30" width="144" height="10" rx="5" fill="#e99bb0"/>
+      <rect x="92" y="40" width="116" height="24" rx="6" fill="#fff" fill-opacity=".6" stroke="#eab4c2" stroke-width="3"/>
+      <path d="M70 64Q20 84 20 140V290Q20 330 62 330H238Q280 330 280 290V140Q280 84 230 64Z" fill="#fff" fill-opacity=".55" stroke="#eab4c2" stroke-width="3"/>
+      <text x="150" y="31" text-anchor="middle" font-size="18" fill="#fff">♥</text>
+    </svg>
+    <!-- os bilhetinhos são criados pelo JavaScript -->
+    <svg viewBox="0 0 300 340" aria-hidden="true" style="z-index:3">
+      <path d="M40 140V285" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M40 305Q44 315 56 316" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M255 150V230" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <p class="inst">Escolha um bilhetinho para abrir ♡</p>
+  <p class="prog" id="prog" aria-live="polite">0 de 8 carinhos descobertos ♡</p>
+</main>
+
+<!-- Bilhete aberto -->
+<div class="overlay" id="noteView" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+  <div class="card">
+    <div class="orn">♡</div>
+    <h2 id="noteTitle"></h2>
+    <p id="noteText"></p>
+    <button class="btn" id="back" type="button">Voltar ao potinho</button>
+  </div>
+</div>
+
+<!-- Tela final -->
+<div class="overlay final" id="finalView" role="dialog" aria-modal="true" aria-labelledby="finalText">
+  <div class="card">
+    <div class="orn">♥</div>
+    <p id="finalText">Esse foi só um pouquinho de tudo que sinto por você. Te amo! ♡</p>
+    <button class="btn" id="again" type="button">Rever o potinho</button>
+  </div>
+</div>
+
+<script>
+/* ===== Bilhetes: edite os textos aqui ===== */
+const NOTES = [
+  { titulo: "SUA RISADA",
+    texto: "Eu amo o jeito que você sorri, seus dentes grandes e sua risada. Tenho muita sorte de poder ouvir você rir, porque sua risada aquece meu coração. Amo ouvir você rindo quando jogamos e, mesmo que eu perca muitas vezes, sempre vale a pena!" },
+  { titulo: "SEU CHEIRINHO",
+    texto: "Seu cheiro é tão gostoso, sou viciado em você! Lembro do primeiro dia em que te vi e de como eu enrolava até para tomar banho, só para não perder seu cheirinho. Os presentinhos com seu perfume deixaram até minha banca do computador com seu cheiro. É tão bom sentir esse cheirinho, tudo porque me lembra você!" },
+  { titulo: "NOSSA INTIMIDADE",
+    texto: "Nossas piadinhas e coisas internas me fazem ficar ainda mais próximo de você. Nossa intimidade é algo que me encanta, e você não tem noção do quanto. Amo como somos próximos e como podemos ser nós mesmos, sem frescura." },
+  { titulo: "SUA COMPANHIA",
+    texto: "Eu amo sua companhia, mesmo que seja por apenas alguns minutos. Não perco a chance de ficar com você. Sempre vou querer estar perto de quem eu amo, e quem eu amo é você." },
+  { titulo: "SEUS TALENTOS",
+    texto: "Seus talentos sempre me encantaram desde o começo. Adoro ver você cozinhar, amo ouvir você cantar e lembro de cada vez que cantou para mim. Sei que você não desenha com tanta frequência, mas também admiro muito isso em você. E ainda tem você dançando e tocando violão. São muitas coisas que me fazem te admirar." },
+  { titulo: "MEU MULHERÃO",
+    texto: "Seu cabelo é tão lindo, cheiroso e grandão. Quando você solta, vira um mulherão. Amo muito seus cachinhos e ainda lembro do dia em que você desfez eles e seu cabelo ficou todo cheio. Meu Deus, que mulher perfeita. Isso me fascina em você, o quanto você é linda e forte." },
+  { titulo: "QUEM VOCÊ É",
+    texto: "Eu amo o fato de você ser tão prestativa e inteligente. Você sabe de tanta coisa, sabe lidar com os imprevistos que acontecem. Amo como você sabe ouvir, entende meu lado e consegue compreender as situações e suas consequências. Você é uma pessoa muito inteligente, e isso me faz me apaixonar ainda mais por você." },
+  { titulo: "NOSSO FUTURO",
+    texto: "Eu tô muito feliz por ter conhecido você e por, aos pouquinhos, também conhecer sua família e conquistar ela, assim como você conquistou a minha. Isso me deixa tão feliz, porque vejo que tudo está dando certo. Quero muito que meu sonho de ter um futuro com você se concretize. Quero viver experiências ao seu lado, sair para se divertir, comer, brincar, fazer de tudo. Quero sorrir e mostrar o quanto sou feliz por ter você." }
+];
+
+/* Posição (x, y em %), inclinação e cor de cada papelzinho no potinho */
+const LAYOUT = [
+  { x: 12, y: 40, r: -5, c: "#fbdbe3" },
+  { x: 37, y: 38, r:  3, c: "#fffafa" },
+  { x: 62, y: 41, r:  6, c: "#fde6d8" },
+  { x: 10, y: 55, r:  4, c: "#ecdcf0" },
+  { x: 36, y: 56, r: -4, c: "#fff3dc" },
+  { x: 62, y: 56, r: -6, c: "#f6c9d4" },
+  { x: 23, y: 71, r: -3, c: "#fffafa" },
+  { x: 50, y: 71, r:  5, c: "#ffe6ec" }   /* o 8º é o bilhete especial */
+];
+const LAST = NOTES.length - 1;
+
+const $ = id => document.getElementById(id);
+const jar = $("jar"), prog = $("prog"), noteView = $("noteView"), finalView = $("finalView");
+const papers = [], opened = new Set();
+let current = -1, busy = false, heartTimer = null;
+
+/* Criar os bilhetinhos dentro do potinho */
+NOTES.forEach((n, i) => {
+  const L = LAYOUT[i], b = document.createElement("button");
+  b.type = "button"; b.className = "paper";
+  b.setAttribute("aria-label", "Abrir bilhetinho " + (i + 1));
+  b.style.cssText = `--x:${L.x}%;--y:${L.y}%;--r:${L.r}deg;--c:${L.c};z-index:${1 + (i % 3)}`;
+  b.innerHTML = "<i>♡</i>";
+  b.addEventListener("click", () => openNote(i));
+  jar.insertBefore(b, jar.lastElementChild);
+  papers.push(b);
+});
+
+function updateProgress() {
+  prog.textContent = opened.size + " de " + NOTES.length + " carinhos descobertos ♡";
+  const othersDone = NOTES.slice(0, LAST).every((_, i) => opened.has(i));
+  if (othersDone && !opened.has(LAST)) papers[LAST].classList.add("special");
+}
+
+function openNote(i) {
+  if (busy || opened.has(i)) return;
+  busy = true; current = i;
+  papers[i].classList.add("lift");
+  setTimeout(() => {
+    $("noteTitle").textContent = NOTES[i].titulo;
+    $("noteText").textContent = NOTES[i].texto;
+    opened.add(i);
+    noteView.classList.add("show");
+    noteView.querySelector(".card").scrollTop = 0;
+    $("back").focus({ preventScroll: true });
+  }, 520);
+}
+
+function closeNote() {
+  if (current < 0) return;
+  const p = papers[current];
+  noteView.classList.remove("show");
+  p.classList.remove("lift", "special");
+  p.classList.add("done");
+  p.querySelector("i").textContent = "♥";
+  current = -1; busy = false;
+  updateProgress();
+  if (opened.size === NOTES.length) setTimeout(showFinal, 600);
+}
+
+/* Corações que sobem na tela final */
+function spawnHeart() {
+  const h = document.createElement("div");
+  h.className = "fh";
+  h.textContent = Math.random() > .35 ? "♥" : "♡";
+  h.style.left = (Math.random() * 92 + 2) + "vw";
+  h.style.fontSize = (16 + Math.random() * 20) + "px";
+  h.style.color = ["#d9566d", "#e98ba0", "#f4bccb"][Math.floor(Math.random() * 3)];
+  h.style.setProperty("--d", (4 + Math.random() * 3) + "s");
+  h.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
+  h.addEventListener("animationend", () => h.remove());
+  document.body.appendChild(h);
+}
+function showFinal() {
+  finalView.classList.add("show");
+  $("again").focus({ preventScroll: true });
+  for (let k = 0; k < 14; k++) setTimeout(spawnHeart, k * 120);
+  heartTimer = setInterval(spawnHeart, 500);
+}
+function closeFinal() {
+  finalView.classList.remove("show");
+  clearInterval(heartTimer);
+}
+
+$("back").addEventListener("click", closeNote);
+$("again").addEventListener("click", closeFinal);
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (finalView.classList.contains("show")) closeFinal();
+  else if (noteView.classList.contains("show")) closeNote();
+});
+
+/* Corações e estrelinhas discretos no fundo */
+(function () {
+  let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 18; k++) {
+    const d = document.createElement("span");
+    d.className = "deco";
+    d.textContent = k % 3 === 0 ? "✦" : "♡";
+    d.style.left = (rnd() * 96) + "vw";
+    d.style.top = (rnd() * 96) + "vh";
+    d.style.fontSize = (10 + rnd() * 9) + "px";
+    d.style.animationDelay = (-rnd() * 5) + "s";
+    d.style.animationDuration = (4 + rnd() * 3) + "s";
+    document.body.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
